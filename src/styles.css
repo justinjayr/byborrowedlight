@@ -11,16 +11,18 @@ html { background: var(--paper); }
 body {
   margin: 0; min-height: 100vh; display: flex; flex-direction: column;
   font: 16px/1.5 var(--sans); color: var(--ink); background: var(--paper);
+  /* thinner text rendering on Mac, as on the Once Unknown site */
+  -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
 }
 a { color: inherit; }
 h1, h2 { font-family: var(--serif); font-weight: 400; letter-spacing: -0.02em; }
 
-/* header: title left, nav beside it */
+/* header: title left, nav centered on the page */
 .site-header {
-  display: flex; align-items: center; flex-wrap: wrap; gap: 0.75rem 7.5rem;
+  display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 0.75rem 2rem;
   padding: 1.75rem 2rem; border-bottom: 1px solid var(--rule);
 }
-.site-title { font: 400 1.38rem/1.2 var(--serif); letter-spacing: -0.02em; text-decoration: none; }
+.site-title { justify-self: start; font: 400 1.38rem/1.2 var(--serif); letter-spacing: -0.02em; text-decoration: none; }
 .site-header nav { display: flex; gap: 1rem; }
 .site-header nav a { text-decoration: none; padding-bottom: 2px; }
 .site-header nav a.active, .site-header nav a:hover { border-bottom: 1px solid currentColor; }
@@ -52,7 +54,7 @@ main { flex: 1; width: 100%; max-width: 72rem; margin: 0 auto; padding: 2.5rem 2
 @media (max-width: 900px) { .essay-grid { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 560px) {
   .essay-grid { grid-template-columns: 1fr; }
-  .site-header { gap: 0.5rem 2rem; padding: 1rem 1.25rem; }
+  .site-header { grid-template-columns: 1fr auto; gap: 0.5rem 1.5rem; padding: 1rem 1.25rem; }
   main { padding: 2rem 1.25rem 3rem; }
 }
 .empty { text-align: center; color: var(--faded); }
