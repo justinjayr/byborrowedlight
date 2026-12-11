@@ -1,46 +1,76 @@
+/* Modeled on the Once Unknown site: Libre Baskerville headings, Almarai text, warm off-white. */
 :root {
-  --paper: #f5efe3; --ink: #2b2620; --faded: #6f6455; --rule: #ded3bf; --ember: #8a5a24;
-  --glow: rgba(255, 214, 140, 0.35);
-  color-scheme: light dark;
-}
-@media (prefers-color-scheme: dark) {
-  :root { --paper: #17140f; --ink: #e8dfcd; --faded: #a2957f; --rule: #332d23; --ember: #d3a45f;
-    --glow: rgba(211, 164, 95, 0.13); }
+  --paper: #f6f3ec; --ink: #36302a; --faded: #7a7066; --rule: #ddd5c8;
+  --serif: 'Libre Baskerville', Georgia, serif;
+  --sans: 'Almarai', 'Helvetica Neue', Arial, sans-serif;
 }
 * { box-sizing: border-box; }
+html { background: var(--paper); }
 body {
-  margin: 0 auto; max-width: 40rem; min-height: 100vh; padding: 2rem 1.5rem;
-  display: flex; flex-direction: column;
-  font: 1.25rem/1.65 'EB Garamond Variable', Garamond, Georgia, serif;
-  color: var(--ink);
+  margin: 0; min-height: 100vh; display: flex; flex-direction: column;
+  font: 16px/1.5 var(--sans); color: var(--ink); background: var(--paper);
 }
-/* one soft light, from the upper left */
-html { background: radial-gradient(60rem 40rem at 15% -10%, var(--glow), transparent 70%) no-repeat, var(--paper); min-height: 100%; }
-a { color: inherit; text-decoration-color: var(--rule); text-underline-offset: 0.2em; }
-a:hover { color: var(--ember); }
-header { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 1.5rem; }
-header a { text-decoration: none; }
-.wordmark { font-style: italic; }
-nav { display: flex; gap: 1.25rem; color: var(--faded); }
-main { flex: 1; padding: 4rem 0; }
-h1 { font-weight: 400; font-size: 2.4rem; line-height: 1.15; margin: 0 0 0.5rem; }
-.hero { margin-bottom: 4rem; }
-.hero h1 { font-style: italic; font-size: clamp(2.4rem, 9vw, 3.4rem); }
-.hero p, time, .empty { color: var(--faded); }
-.hero p { margin: 0; }
-time { font-size: 1rem; }
-.essay-list { list-style: none; padding: 0; margin: 0; }
-.essay-list li { border-top: 1px solid var(--rule); padding: 1.5rem 0; }
-.essay-list a { font-size: 1.6rem; text-decoration: none; }
-.essay-list p { margin: 0.25rem 0; }
-.prose { margin-top: 2.5rem; }
+a { color: inherit; }
+h1, h2 { font-family: var(--serif); font-weight: 400; letter-spacing: -0.02em; }
+
+/* header: title left, nav beside it */
+.site-header {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 0.75rem 7.5rem;
+  padding: 1.1rem 2rem; border-bottom: 1px solid var(--rule);
+}
+.site-title { font: 400 1.38rem/1.2 var(--serif); letter-spacing: -0.02em; text-decoration: none; }
+.site-header nav { display: flex; gap: 1rem; }
+.site-header nav a { text-decoration: none; padding-bottom: 2px; }
+.site-header nav a.active, .site-header nav a:hover { border-bottom: 1px solid currentColor; }
+
+/* photo band with a quote */
+.hero {
+  min-height: 168px; display: grid; place-items: center; padding: 2.5rem 1.5rem;
+  background: #231d17 center / cover no-repeat;
+  box-shadow: inset 0 0 0 100vmax rgba(20, 15, 10, 0.35);
+  color: #f6f3ec; text-align: center;
+}
+.hero blockquote { margin: 0; }
+.hero p { font: 400 1.05rem/1.5 var(--serif); margin: 0 0 0.6rem; }
+.hero cite { font-style: normal; font-size: 0.8rem; color: #d9c7ae; display: block; text-align: right; }
+
+main { flex: 1; width: 100%; max-width: 72rem; margin: 0 auto; padding: 2.5rem 2rem 4rem; }
+
+/* home: three-column list */
+.essay-grid {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 3.5rem 2.5rem;
+}
+.essay-grid li { text-align: center; display: flex; flex-direction: column; align-items: center; }
+.essay-grid time { font-size: 0.8rem; }
+.essay-grid h2 { font-size: clamp(1.6rem, 2.6vw, 1.9rem); line-height: 1.2; margin: 1rem 0 1.75rem; max-width: 11em; }
+.essay-grid h2 a { text-decoration: none; }
+.read-more { font-size: 0.8rem; text-underline-offset: 3px; margin-top: auto; }
+@media (max-width: 900px) { .essay-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 560px) {
+  .essay-grid { grid-template-columns: 1fr; }
+  .site-header { gap: 0.5rem 2rem; padding: 1rem 1.25rem; }
+  main { padding: 2rem 1.25rem 3rem; }
+}
+.empty { text-align: center; color: var(--faded); }
+
+/* essay and About pages */
+.essay { max-width: 46rem; margin: 1rem auto 0; }
+.essay time { font-size: 0.85rem; }
+.essay h1 { font-size: clamp(2.2rem, 6vw, 3.3rem); line-height: 1.2; margin: 1.5rem 0 2.5rem; max-width: 12em; }
+.prose p { margin: 0 0 1rem; }
 .prose hr { border: 0; text-align: center; margin: 2.5rem 0; }
 .prose hr::after { content: '·  ·  ·'; white-space: pre; color: var(--faded); }
-.prose blockquote { margin: 2rem 0; padding-left: 1.25rem; border-left: 2px solid var(--rule); font-style: italic; }
+.prose blockquote { margin: 2rem 0; padding-left: 1.25rem; border-left: 1px solid var(--ink); font-family: var(--serif); font-style: italic; }
 .prose img { max-width: 100%; }
-.subscribe { border-top: 1px solid var(--rule); margin-top: 4rem; padding-top: 2rem; }
-.subscribe div { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 0.75rem; }
-input, button { font: inherit; font-size: 1.1rem; padding: 0.5rem 0.9rem; border-radius: 3px; border: 1px solid var(--faded); }
-input { flex: 1; min-width: 12rem; background: transparent; color: inherit; }
-button { background: var(--ink); color: var(--paper); border-color: var(--ink); cursor: pointer; }
-footer { font-size: 0.95rem; color: var(--faded); }
+.prose h2 { font-size: 1.5rem; margin: 2.5rem 0 1rem; }
+
+/* subscribe */
+.subscribe { max-width: 46rem; margin: 5rem auto 0; padding-top: 2rem; border-top: 1px solid var(--rule); text-align: center; }
+.subscribe label { font-family: var(--serif); font-size: 1.1rem; }
+.subscribe div { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.6rem; margin-top: 1rem; }
+input, button { font: inherit; padding: 0.6rem 1rem; border: 1px solid var(--ink); border-radius: 0; }
+input { flex: 1; min-width: 12rem; max-width: 22rem; background: transparent; color: inherit; }
+button { background: var(--ink); color: var(--paper); cursor: pointer; }
+
+.site-footer { padding: 1.5rem 2rem; font-size: 0.8rem; color: var(--faded); }

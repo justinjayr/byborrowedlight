@@ -30,5 +30,8 @@ Add a Markdown file to `src/content/essays/`. The file name becomes the web addr
 
 After that, every `git push` publishes.
 
+## Header photo
+Save a photo as `public/hero.jpg` to show it behind the quote on the home page. Change the quote in `src/site.ts`.
+
 ## Turn on email
 Create a Buttondown account, then put your username in `src/site.ts`.

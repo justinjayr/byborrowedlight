@@ -12,7 +12,8 @@
     "deploy": "astro build && wrangler deploy"
   },
   "dependencies": {
-    "@fontsource-variable/eb-garamond": "^5.3.1",
+    "@fontsource/almarai": "^5.3.1",
+    "@fontsource/libre-baskerville": "^5.3.1",
     "astro": "^7.5.0"
   },
   "devDependencies": {

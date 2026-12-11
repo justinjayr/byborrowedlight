@@ -1,25 +1,30 @@
 ---
+import { existsSync } from 'node:fs';
 import Base from '../layouts/Base.astro';
 import Subscribe from '../components/Subscribe.astro';
-import { getEssays, formatDate } from '../essays';
+import { getEssays, shortDate } from '../essays';
 import { SITE } from '../site';
 
 const essays = await getEssays();
+// Put a photo at public/hero.jpg to use it behind the quote.
+const hasPhoto = existsSync('public/hero.jpg');
 ---
 <Base>
-  <section class="hero">
-    <h1>{SITE.title}</h1>
-    <p>{SITE.tagline}</p>
+  <section slot="hero" class="hero" style={hasPhoto ? "background-image: url('/hero.jpg')" : undefined}>
+    <blockquote>
+      <p>“{SITE.quote}”</p>
+      <cite>- {SITE.quoteBy}</cite>
+    </blockquote>
   </section>
   {essays.length === 0 ? (
     <p class="empty">The first essay is being written.</p>
   ) : (
-    <ul class="essay-list">
+    <ul class="essay-grid">
       {essays.map((e) => (
         <li>
-          <a href={`/essays/${e.id}/`}>{e.data.title}</a>
-          {e.data.summary && <p>{e.data.summary}</p>}
-          <time datetime={e.data.date.toISOString()}>{formatDate(e.data.date)}</time>
+          <time datetime={e.data.date.toISOString()}>{shortDate(e.data.date)}</time>
+          <h2><a href={`/essays/${e.id}/`}>{e.data.title}</a></h2>
+          <a class="read-more" href={`/essays/${e.id}/`}>Read More</a>
         </li>
       ))}
     </ul>
