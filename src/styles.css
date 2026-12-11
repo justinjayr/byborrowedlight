@@ -69,10 +69,16 @@ main { flex: 1; width: 100%; max-width: 72rem; margin: 0 auto; padding: 2.5rem 2
 }
 .empty { text-align: center; color: var(--faded); }
 
-/* essay and About pages */
-.essay { max-width: 46rem; margin: 1rem auto 0; }
-.essay time { font-size: 0.85rem; }
-.essay h1 { font-size: clamp(2.2rem, 6vw, 3.3rem); line-height: 1.2; margin: 1.5rem 0 2.5rem; max-width: 12em; }
+/* essay and About pages: same column and spacing as Once Unknown
+   (text starts 15.5% in from each edge; 223px on a 1440px screen) */
+main:has(.essay) { max-width: none; padding: 58px 15.5vw 4rem; }
+.essay { margin: 0; }
+.essay time { display: block; font-size: 1rem; margin-bottom: 32px; }
+.essay h1 { font-size: clamp(2.9rem, 2.25rem + 2.1vw, 5rem); line-height: 1.2; letter-spacing: -0.02em; margin: 0 0 50px; }
+@media (max-width: 767px) {
+  main:has(.essay) { padding: 23px 6vw 3rem; }
+  .essay time { margin-bottom: 19px; }
+}
 .prose p { margin: 0 0 1rem; }
 .prose hr { border: 0; text-align: center; margin: 2.5rem 0; }
 .prose hr::after { content: '·  ·  ·'; white-space: pre; color: var(--faded); }
@@ -91,4 +97,8 @@ input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
 button { background: var(--darkest); color: var(--lightest); cursor: pointer; }
 button:hover { background: var(--dark); }
 
-.site-footer { padding: 1.5rem 2rem; font-size: 0.8rem; color: var(--faded); }
+.site-footer {
+  min-height: 107px; display: grid; place-items: center; padding: 1.5rem 2rem;
+  background: var(--darkest); color: var(--accent); font-size: 0.8rem;
+}
+@media (max-width: 767px) { .site-footer { min-height: 94px; } }
