@@ -1,0 +1,46 @@
+:root {
+  --paper: #f5efe3; --ink: #2b2620; --faded: #6f6455; --rule: #ded3bf; --ember: #8a5a24;
+  --glow: rgba(255, 214, 140, 0.35);
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --paper: #17140f; --ink: #e8dfcd; --faded: #a2957f; --rule: #332d23; --ember: #d3a45f;
+    --glow: rgba(211, 164, 95, 0.13); }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0 auto; max-width: 40rem; min-height: 100vh; padding: 2rem 1.5rem;
+  display: flex; flex-direction: column;
+  font: 1.25rem/1.65 'EB Garamond Variable', Garamond, Georgia, serif;
+  color: var(--ink);
+}
+/* one soft light, from the upper left */
+html { background: radial-gradient(60rem 40rem at 15% -10%, var(--glow), transparent 70%) no-repeat, var(--paper); min-height: 100%; }
+a { color: inherit; text-decoration-color: var(--rule); text-underline-offset: 0.2em; }
+a:hover { color: var(--ember); }
+header { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 1.5rem; }
+header a { text-decoration: none; }
+.wordmark { font-style: italic; }
+nav { display: flex; gap: 1.25rem; color: var(--faded); }
+main { flex: 1; padding: 4rem 0; }
+h1 { font-weight: 400; font-size: 2.4rem; line-height: 1.15; margin: 0 0 0.5rem; }
+.hero { margin-bottom: 4rem; }
+.hero h1 { font-style: italic; font-size: clamp(2.4rem, 9vw, 3.4rem); }
+.hero p, time, .empty { color: var(--faded); }
+.hero p { margin: 0; }
+time { font-size: 1rem; }
+.essay-list { list-style: none; padding: 0; margin: 0; }
+.essay-list li { border-top: 1px solid var(--rule); padding: 1.5rem 0; }
+.essay-list a { font-size: 1.6rem; text-decoration: none; }
+.essay-list p { margin: 0.25rem 0; }
+.prose { margin-top: 2.5rem; }
+.prose hr { border: 0; text-align: center; margin: 2.5rem 0; }
+.prose hr::after { content: '·  ·  ·'; white-space: pre; color: var(--faded); }
+.prose blockquote { margin: 2rem 0; padding-left: 1.25rem; border-left: 2px solid var(--rule); font-style: italic; }
+.prose img { max-width: 100%; }
+.subscribe { border-top: 1px solid var(--rule); margin-top: 4rem; padding-top: 2rem; }
+.subscribe div { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 0.75rem; }
+input, button { font: inherit; font-size: 1.1rem; padding: 0.5rem 0.9rem; border-radius: 3px; border: 1px solid var(--faded); }
+input { flex: 1; min-width: 12rem; background: transparent; color: inherit; }
+button { background: var(--ink); color: var(--paper); border-color: var(--ink); cursor: pointer; }
+footer { font-size: 0.95rem; color: var(--faded); }

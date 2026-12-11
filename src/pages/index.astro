@@ -1,0 +1,28 @@
+---
+import Base from '../layouts/Base.astro';
+import Subscribe from '../components/Subscribe.astro';
+import { getEssays, formatDate } from '../essays';
+import { SITE } from '../site';
+
+const essays = await getEssays();
+---
+<Base>
+  <section class="hero">
+    <h1>{SITE.title}</h1>
+    <p>{SITE.tagline}</p>
+  </section>
+  {essays.length === 0 ? (
+    <p class="empty">The first essay is being written.</p>
+  ) : (
+    <ul class="essay-list">
+      {essays.map((e) => (
+        <li>
+          <a href={`/essays/${e.id}/`}>{e.data.title}</a>
+          {e.data.summary && <p>{e.data.summary}</p>}
+          <time datetime={e.data.date.toISOString()}>{formatDate(e.data.date)}</time>
+        </li>
+      ))}
+    </ul>
+  )}
+  <Subscribe />
+</Base>

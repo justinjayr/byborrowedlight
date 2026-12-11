@@ -1,0 +1,13 @@
+---
+import { SITE } from '../site';
+---
+{SITE.buttondown && (
+  <form class="subscribe" method="post"
+    action={`https://buttondown.com/api/emails/embed-subscribe/${SITE.buttondown}`}>
+    <label for="email">Receive new essays by email</label>
+    <div>
+      <input type="email" name="email" id="email" placeholder="you@example.com" required />
+      <button type="submit">Subscribe</button>
+    </div>
+  </form>
+)}
